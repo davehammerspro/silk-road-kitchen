@@ -8,6 +8,7 @@ export const unstable_settings = {
 export default function RootLayout() {
   return (
     <Tabs
+      backBehavior="initialRoute"
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.background },
