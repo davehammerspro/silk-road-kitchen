@@ -1,7 +1,5 @@
 import { menuItems } from '@/data/menu'
-import type { MenuItem } from '@/types/menu-item'
-
-type OrderItem = { item: MenuItem; quantity: number }
+import type { OrderItem } from '@/types/booking'
 
 export function selectedDishes(quantities: Partial<Record<string, number>>): OrderItem[] {
   const dishes: OrderItem[] = []
