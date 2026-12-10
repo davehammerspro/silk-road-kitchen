@@ -4,9 +4,9 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 1 — Home
 
-- [ ] Remove the Expo example code using `npm run reset-project` and set up the Home, Menu, and Bookings tabs.
-- [ ] Show the restaurant name, photo, and “Open daily 11:00-23:00” on Home. “Book a table” opens the booking screen and “View menu” opens the browsing flow as those screens are added.
-- [ ] Keep the tabs visible on every screen except Booking confirmed.
+- [x] Remove the Expo example code using `npm run reset-project` and set up the Home, Menu, and Bookings tabs.
+- [x] Show the restaurant name, photo, and “Open daily 11:00-23:00” on Home. “Book a table” opens the booking screen and “View menu” opens the browsing flow as those screens are added.
+- [x] Keep the tabs visible on every screen except Booking confirmed.
 
 ## Phase 2 — Menu
 
