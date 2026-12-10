@@ -47,9 +47,9 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 9 — My Bookings and cancel
 
-- [ ] Show one card per saved booking with date, time, guests, table, status, pre-ordered dishes, and total in UZS. The guest can reach My Bookings from the Bookings tab or from Booking confirmed.
-- [ ] Run the demo from Home. Book Friday at 19:00 for four, add one plov and two salads, review the total, confirm, and find the booking in My Bookings in under two minutes.
-- [ ] Show “Cancel” on confirmed booking cards. Tapping it sets the status to `cancelled`, saves the change, and makes the table available again for that slot.
-- [ ] Verify that the cancelled status survives an app restart and the same table can be booked again.
+- [x] Show one card per saved booking with date, time, guests, table, status, pre-ordered dishes, and total in UZS. The guest can reach My Bookings from the Bookings tab or from Booking confirmed.
+- [x] Run the demo from Home. Book Friday at 19:00 for four, add one plov and two salads, review the total, confirm, and find the booking in My Bookings in under two minutes.
+- [x] Show “Cancel” on confirmed booking cards. Tapping it sets the status to `cancelled`, saves the change, and makes the table available again for that slot.
+- [x] Verify that the cancelled status survives an app restart and the same table can be booked again.
 
 Later (not planned yet): online payment, reviews, and loyalty points.

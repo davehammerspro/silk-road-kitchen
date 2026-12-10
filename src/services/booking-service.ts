@@ -61,8 +61,36 @@ async function saveBooking(slot: BookingSlot, dishes: OrderItem[]): Promise<Conf
   return { status: 'confirmed', confirmationNumber }
 }
 
-// Each confirmation reads storage after the previous write has finished.
+async function cancelBooking(confirmationNumber: number) {
+  const records = await loadBookingRecords()
+  const booking = records.bookings.find((saved) => saved.confirmationNumber === confirmationNumber)
+  if (booking?.status !== 'confirmed' || !isUpcoming(booking)) return booking
+
+  booking.status = 'cancelled'
+  records.kitchenOrders = records.kitchenOrders.filter(
+    (order) => order.confirmationNumber !== confirmationNumber,
+  )
+  await saveBookingRecords(records)
+  return booking
+}
+
+export function isUpcoming({ date, time }: Booking) {
+  return new Date(`${date}T${time}:00`).getTime() > Date.now()
+}
+
+// Each change reads storage after the previous write has finished.
 let pendingSave = Promise.resolve()
+
+function queueSave<T>(save: () => Promise<T>) {
+  const result = pendingSave.then(() => {
+    const locks = globalThis.navigator?.locks
+    // Browser tabs on the same origin share the same saved bookings.
+    if (locks) return locks.request('silk-road-kitchen:bookings', save)
+    return save()
+  })
+  pendingSave = result.then(() => {}, () => {})
+  return result
+}
 
 export const BookingService = {
   async findFreeTable(date: string, time: string, guests: number, now = new Date()) {
@@ -86,13 +114,10 @@ export const BookingService = {
   },
 
   createBooking(slot: BookingSlot, dishes: OrderItem[]) {
-    const result = pendingSave.then(() => {
-      const locks = globalThis.navigator?.locks
-      // Browser tabs on the same origin share the same saved bookings.
-      if (locks) return locks.request('silk-road-kitchen:bookings', () => saveBooking(slot, dishes))
-      return saveBooking(slot, dishes)
-    })
-    pendingSave = result.then(() => {}, () => {})
-    return result
+    return queueSave(() => saveBooking(slot, dishes))
+  },
+
+  cancelBooking(confirmationNumber: number) {
+    return queueSave(() => cancelBooking(confirmationNumber))
   },
 }
