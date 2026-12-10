@@ -19,9 +19,9 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 4 — Book a table
 
-- [ ] From Home, tap “Book a table” to see date and time fields, a guests stepper, and “Find a table”.
-- [ ] Add the ten mock tables. When the guest taps “Find a table”, the app calls `BookingService.findFreeTable(date, time, guests)`. The service checks capacity and calls `Table.isFree(date, time)`.
-- [ ] If a table is free, show “time available” and open Menu with the selected slot. Otherwise, suggest another time and let the guest select it on Book a table and check again.
+- [x] From Home, tap “Book a table” to see date and time fields, a guests stepper, and “Find a table”.
+- [x] Add the ten mock tables. When the guest taps “Find a table”, the app calls `BookingService.findFreeTable(date, time, guests)`. The service checks capacity and calls `Table.isFree(date, time)`.
+- [x] If a table is free, show “time available” and open Menu with the selected slot. Otherwise, suggest another time and let the guest select it on Book a table and check again.
 
 ## Phase 5 — Choose dishes
 
