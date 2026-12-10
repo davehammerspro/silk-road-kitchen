@@ -15,7 +15,7 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 3 — Dish details
 
-- [ ] Tap a dish to see its photo, name, and price. Add the quantity stepper and “Add to pre-order” action to the booking flow in Phase 5.
+- [x] Tap a dish to see its photo, name, and price. Add the quantity stepper and “Add to pre-order” action to the booking flow in Phase 5.
 
 ## Phase 4 — Book a table
 

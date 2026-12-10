@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native'
+import { useRouter } from 'expo-router'
+import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { PhotoPlaceholder } from '@/components/photo-placeholder'
 import { BodyText, Screen } from '@/components/screen'
 import { colors } from '@/constants/theme'
@@ -8,19 +9,29 @@ import { formatPrice } from '@/utils/format-price'
 const categories = [...new Set(menuItems.map((item) => item.category))]
 
 export default function MenuScreen() {
+  const router = useRouter()
+
   return (
     <Screen title="Menu">
       {categories.map((category) => (
         <View key={category} style={styles.category}>
           <Text accessibilityRole="header" style={styles.heading}>{category}</Text>
           {menuItems.filter((item) => item.category === category).map((item) => (
-            <View key={item.name} style={styles.row}>
+            <Pressable
+              key={item.name}
+              accessibilityRole="button"
+              accessibilityLabel={`${item.name}, ${formatPrice(item.price)}`}
+              style={({ pressed }) => [styles.row, pressed && styles.pressedRow]}
+              onPress={() => router.push({
+                pathname: '/menu/[dish]',
+                params: { dish: item.name },
+              })}>
               <PhotoPlaceholder style={styles.thumbnail} />
               <View style={styles.dish}>
                 <BodyText>{item.name}</BodyText>
                 <BodyText>{formatPrice(item.price)}</BodyText>
               </View>
-            </View>
+            </Pressable>
           ))}
         </View>
       ))}
@@ -41,6 +52,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
+  },
+  pressedRow: {
+    opacity: 0.7,
   },
   thumbnail: {
     width: 72,
