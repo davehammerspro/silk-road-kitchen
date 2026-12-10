@@ -3,6 +3,8 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import { PhotoPlaceholder } from '@/components/photo-placeholder'
 import { BodyText, Screen } from '@/components/screen'
 import { colors } from '@/constants/theme'
+import { useBooking } from '@/context/booking'
+import { formatBookingDate } from '@/utils/booking-date'
 import { menuItems } from '@/data/menu'
 import { formatPrice } from '@/utils/format-price'
 
@@ -10,9 +12,15 @@ const categories = [...new Set(menuItems.map((item) => item.category))]
 
 export default function MenuScreen() {
   const router = useRouter()
+  const { slot } = useBooking()
 
   return (
     <Screen title="Menu">
+      {slot && (
+        <BodyText>
+          {`Time available: ${formatBookingDate(slot.date)} · ${slot.time} · ${slot.guests} ${slot.guests === 1 ? 'guest' : 'guests'} · Table ${slot.table.number}`}
+        </BodyText>
+      )}
       {categories.map((category) => (
         <View key={category} style={styles.category}>
           <Text accessibilityRole="header" style={styles.heading}>{category}</Text>

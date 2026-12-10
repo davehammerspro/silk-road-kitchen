@@ -2,10 +2,12 @@ import { useRouter } from 'expo-router'
 import { Pressable, StyleSheet, Text } from 'react-native'
 import { PhotoPlaceholder } from '@/components/photo-placeholder'
 import { BodyText, Screen } from '@/components/screen'
+import { useBooking } from '@/context/booking'
 import { colors } from '@/constants/theme'
 
 export default function HomeScreen() {
   const router = useRouter()
+  const { setSlot } = useBooking()
 
   return (
     <Screen title="Silk Road Kitchen">
@@ -20,7 +22,10 @@ export default function HomeScreen() {
       <Pressable
         accessibilityRole="button"
         style={styles.button}
-        onPress={() => router.navigate('/menu')}>
+        onPress={() => {
+          setSlot(null)
+          router.navigate('/menu')
+        }}>
         <Text style={styles.buttonText}>View menu</Text>
       </Pressable>
     </Screen>
