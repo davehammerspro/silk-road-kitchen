@@ -42,8 +42,8 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 8 — Booking confirmed
 
-- [ ] After successful confirmation, show a tick, “Booking confirmed”, the number (for example, “No. 1024”), and a summary such as “Fri 19:00 - 4 guests”.
-- [ ] Hide the tab bar and provide a “My bookings” button that opens the Bookings tab.
+- [x] After successful confirmation, show a tick, “Booking confirmed”, the number (for example, “No. 1024”), and a summary such as “Fri 19:00 - 4 guests”.
+- [x] Hide the tab bar and provide a “My bookings” button that opens the Bookings tab.
 
 ## Phase 9 — My Bookings and cancel
 
