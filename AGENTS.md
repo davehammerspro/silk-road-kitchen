@@ -8,6 +8,7 @@ This project is built with spec-driven development.
   diagram and sequence diagram in `docs/uml/`. Follow them.
 
 ## Rules
+- Use the `$feature-spec` project skill to prepare the next roadmap phase's feature spec.
 - Work on one roadmap phase at a time, on its own git branch.
 - Every feature has a folder `specs/YYYY-MM-DD-feature-name/` with
   `plan.md`, `requirements.md` and `validation.md`. Do not start coding a
