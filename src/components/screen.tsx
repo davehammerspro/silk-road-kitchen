@@ -1,0 +1,39 @@
+import type { ReactNode } from 'react'
+import { ScrollView, StyleSheet, Text } from 'react-native'
+import { SafeAreaView } from 'react-native-safe-area-context'
+import { colors } from '@/constants/theme'
+
+export function Screen({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <Text accessibilityRole="header" style={styles.title}>{title}</Text>
+        {children}
+      </ScrollView>
+    </SafeAreaView>
+  )
+}
+
+export function BodyText({ children }: { children: string }) {
+  return <Text style={styles.body}>{children}</Text>
+}
+
+const styles = StyleSheet.create({
+  screen: {
+    flex: 1,
+    backgroundColor: colors.background,
+  },
+  content: {
+    padding: 24,
+    gap: 20,
+  },
+  title: {
+    color: colors.text,
+    fontSize: 32,
+    fontWeight: '700',
+  },
+  body: {
+    color: colors.text,
+    fontSize: 18,
+  },
+})
