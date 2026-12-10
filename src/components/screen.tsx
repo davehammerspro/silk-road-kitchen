@@ -3,15 +3,19 @@ import { ScrollView, StyleSheet, Text } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { colors } from '@/constants/theme'
 
-export function Screen({ title, children }: { title: string; children: ReactNode }) {
+export function Screen({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text accessibilityRole="header" style={styles.title}>{title}</Text>
+        {title && <ScreenTitle>{title}</ScreenTitle>}
         {children}
       </ScrollView>
     </SafeAreaView>
   )
+}
+
+export function ScreenTitle({ children }: { children: string }) {
+  return <Text accessibilityRole="header" style={styles.title}>{children}</Text>
 }
 
 export function BodyText({ children }: { children: string }) {
