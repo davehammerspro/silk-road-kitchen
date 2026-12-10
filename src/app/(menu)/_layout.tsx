@@ -2,7 +2,7 @@ import { Stack } from 'expo-router'
 import { colors } from '@/constants/theme'
 
 export const unstable_settings = {
-  anchor: 'index',
+  anchor: 'menu/index',
 }
 
 export default function MenuLayout() {
