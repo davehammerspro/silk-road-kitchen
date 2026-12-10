@@ -11,6 +11,6 @@ Guests review and adjust optional dishes for their selected table slot before co
 ## Entry states and phase boundary
 
 - With an eligible slot and zero dishes, show **No dishes. You can still book the table.** and **Confirm booking**.
-- Check the cutoff when the review opens, using the booking time and the phone’s local time. If the booking is less than two hours away, clear the dishes from the draft and show **Pre-order closes 2 hours before your booking** and **Confirm booking**. Exactly two hours remains eligible. Eligibility stays as evaluated on entry while the review is open. Phase 7 checks again at confirmation.
+- Check the cutoff when the review opens, using the booking time and the phone’s local time. If the booking is less than two hours away, clear the dishes from the draft, hide the total line and its divider, and show **Pre-order closes 2 hours before your booking** and **Confirm booking**. Exactly two hours remains eligible. Eligibility stays as evaluated on entry while the review is open. Phase 7 checks again at confirmation.
 - When `/pre-order` opens without a booking in progress, show **Choose a time first** and a full-width **Book a table** button that opens the booking screen.
 - **Confirm booking** is visible with a booking slot and has no action or navigation in Phase 6. Phase 7 connects it to `BookingService.createBooking`.

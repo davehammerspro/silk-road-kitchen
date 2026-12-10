@@ -9,6 +9,7 @@ import { canChooseDishes, useBooking } from '@/context/booking'
 import { formatBookingDate } from '@/utils/booking-date'
 import { menuItems } from '@/data/menu'
 import { formatPrice } from '@/utils/format-price'
+import { selectedDishes, total } from '@/utils/order-total'
 
 const categories = [...new Set(menuItems.map((item) => item.category))]
 
@@ -22,16 +23,11 @@ export default function MenuScreen() {
   }, []))
 
   const canChoose = canChooseDishes(slot, now)
-  let portions = 0
-  let total = 0
-  for (const item of menuItems) {
-    const quantity = quantities[item.name] ?? 0
-    portions += quantity
-    total += quantity * item.price
-  }
+  const dishes = selectedDishes(quantities)
+  const portions = dishes.reduce((count, dish) => count + dish.quantity, 0)
 
   const buttonLabel = canChoose && portions > 0
-    ? `Pre-order (${portions}) · ${formatPrice(total)} →`
+    ? `Pre-order (${portions}) · ${formatPrice(total(dishes))} →`
     : 'Continue without dishes →'
 
   return (

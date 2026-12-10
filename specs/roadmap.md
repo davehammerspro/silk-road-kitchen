@@ -31,8 +31,8 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 6 — Pre-order review
 
-- [ ] Open Pre-order from the Menu button. List each selected dish with its quantity and price, then show the total in UZS, such as “Total 95 000 UZS”.
-- [ ] Provide a path to “Confirm booking” from the review even when the guest chooses zero dishes or the pre-order window has closed.
+- [x] Open Pre-order from the Menu button. List each selected dish with its quantity and price, then show the total in UZS, such as “Total 95 000 UZS”.
+- [x] Provide a path to “Confirm booking” from the review even when the guest chooses zero dishes or the pre-order window has closed.
 
 ## Phase 7 — Confirm and save
 
