@@ -10,8 +10,8 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 2 — Menu
 
-- [ ] Add the mock `MenuItem` data and group dishes under Plov, Salads, Soups, and Drinks. Show each dish’s photo, name, and price in UZS.
-- [ ] Open Menu from Home via “View menu” for browsing. Add the booking controls in Phase 5.
+- [x] Add the mock `MenuItem` data and group dishes under Plov, Salads, Soups, and Drinks. Show each dish’s photo, name, and price in UZS.
+- [x] Open Menu from Home via “View menu” for browsing. Add the booking controls in Phase 5.
 
 ## Phase 3 — Dish details
 

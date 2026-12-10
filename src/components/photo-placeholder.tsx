@@ -1,9 +1,10 @@
 import { StyleSheet, View } from 'react-native'
+import type { StyleProp, ViewStyle } from 'react-native'
 import { BodyText } from '@/components/screen'
 
-export function PhotoPlaceholder() {
+export function PhotoPlaceholder({ style }: { style?: StyleProp<ViewStyle> }) {
   return (
-    <View style={styles.photo}>
+    <View style={[styles.photo, style]}>
       <BodyText>Photo</BodyText>
     </View>
   )
