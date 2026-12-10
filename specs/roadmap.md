@@ -36,9 +36,9 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 7 — Confirm and save
 
-- [ ] On “Confirm booking”, call `BookingService.createBooking(slot, dishes)`. Recheck availability and the pre-order cutoff at confirmation. Create a confirmed booking if the table is free.
-- [ ] If eligible dishes were selected, create a `PreOrder` with its `OrderItem` entries. In the same confirmation flow, the service calls `sendPreOrder(preOrder)` on `Kitchen`, which stores each dish and its quantity with the cooking start time. Calculate the start time by subtracting the longest prep time from the booking time. A booking with zero dishes has no pre-order.
-- [ ] Save bookings and pre-orders using AsyncStorage and return the confirmation number. Restart the app and verify that the records can be loaded.
+- [x] On “Confirm booking”, call `BookingService.createBooking(slot, dishes)`. Recheck availability and the pre-order cutoff at confirmation. Create a confirmed booking if the table is free.
+- [x] If eligible dishes were selected, create a `PreOrder` with its `OrderItem` entries. In the same confirmation flow, the service calls `sendPreOrder(preOrder)` on `Kitchen`, which stores each dish and its quantity with the cooking start time. Calculate the start time by subtracting the longest prep time from the booking time. A booking with zero dishes has no pre-order.
+- [x] Save bookings and pre-orders using AsyncStorage and return the confirmation number. Restart the app and verify that the records can be loaded.
 
 ## Phase 8 — Booking confirmed
 

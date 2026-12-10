@@ -12,6 +12,8 @@ Use the existing Pre-order screen and the tech stack's data model as the design 
 4. The service saves the records and returns the confirmation number. The first confirmed booking is 1024. Each subsequent confirmed booking increments the number by one, including after a restart.
 5. The app clears both the slot and dishes from the draft and opens `/booking-confirmed`. The Phase 7 placeholder shows **Booking confirmed** and the number, for example **No. 1024**.
 
+The root Expo Router stack contains the `(tabs)` route group and `/booking-confirmed` as sibling screens. The route group preserves the existing URLs. The confirmation screen opens directly by URL and has no tab bar. One `BookingProvider` wraps the entire stack.
+
 ## When confirmation needs another action
 
 - If the table selected in the draft has been taken, stay on Pre-order, keep the slot and dishes in the draft, and show **Sorry, this table was just taken. Please choose another time.** with a large **Book a table** button that opens the booking screen.

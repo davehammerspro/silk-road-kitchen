@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { BodyText, Screen } from '@/components/screen'
 import { colors } from '@/constants/theme'
@@ -39,6 +39,9 @@ export default function BookATableScreen() {
   const { draft, setDraft, setSlot } = useBooking()
   const [now, setNow] = useState(() => new Date())
   const [result, setResult] = useState<{ suggestion?: string } | null>(null)
+  const [checking, setChecking] = useState(false)
+  const [loadError, setLoadError] = useState(false)
+  const checkingTable = useRef(false)
   const dates = Array.from({ length: 14 }, (_, index) => dateKey(calendarDate(now, index)))
   const { time, guests } = draft
   const date = dates.includes(draft.date) ? draft.date : dates[0]
@@ -52,19 +55,32 @@ export default function BookATableScreen() {
   function updateDraft(values: Partial<typeof draft>) {
     setDraft({ ...draft, date, ...values })
     setResult(null)
+    setLoadError(false)
   }
 
-  function findTable() {
+  async function findTable() {
+    if (checkingTable.current) return
+    checkingTable.current = true
+    setChecking(true)
+    setLoadError(false)
+    setResult(null)
     const checkedAt = new Date()
     setNow(checkedAt)
-    const table = BookingService.findFreeTable(date, time, guests, checkedAt)
 
-    if (table) {
-      setResult(null)
-      setSlot({ date, time, guests, table })
-      router.navigate('/menu')
-    } else {
-      setResult({ suggestion: BookingService.suggestTime(date, time, guests, checkedAt) })
+    try {
+      const table = await BookingService.findFreeTable(date, time, guests, checkedAt)
+      if (table) {
+        setSlot({ date, time, guests, table })
+        router.navigate('/menu')
+      } else {
+        const suggestion = await BookingService.suggestTime(date, time, guests, checkedAt)
+        setResult({ suggestion })
+      }
+    } catch {
+      setLoadError(true)
+    } finally {
+      checkingTable.current = false
+      setChecking(false)
     }
   }
 
@@ -74,7 +90,7 @@ export default function BookATableScreen() {
         <Text accessibilityRole="header" style={styles.heading}>Date</Text>
         <ScrollView horizontal contentContainerStyle={styles.row}>
           {dates.map((day) => (
-            <Choice key={day} label={formatBookingDate(day)} selected={day === date}
+            <Choice key={day} label={formatBookingDate(day)} selected={day === date} disabled={checking}
               onPress={() => updateDraft({ date: day })} />
           ))}
         </ScrollView>
@@ -86,7 +102,7 @@ export default function BookATableScreen() {
             const disabled = hasPassed(date, hour, now)
             return (
               <Choice key={hour} label={hour} selected={hour === time && !disabled}
-                disabled={disabled} onPress={() => updateDraft({ time: hour })} />
+                disabled={disabled || checking} onPress={() => updateDraft({ time: hour })} />
             )
           })}
         </View>
@@ -94,14 +110,16 @@ export default function BookATableScreen() {
       <View style={styles.field}>
         <Text accessibilityRole="header" style={styles.heading}>Guests</Text>
         <View style={styles.row}>
-          <Choice label="−" accessibilityLabel="Decrease guests" disabled={guests === 1}
+          <Choice label="−" accessibilityLabel="Decrease guests" disabled={guests === 1 || checking}
             onPress={() => updateDraft({ guests: guests - 1 })} />
           <BodyText>{String(guests)}</BodyText>
-          <Choice label="+" accessibilityLabel="Increase guests" disabled={guests === 6}
+          <Choice label="+" accessibilityLabel="Increase guests" disabled={guests === 6 || checking}
             onPress={() => updateDraft({ guests: guests + 1 })} />
         </View>
       </View>
-      <Choice label="Find a table" fullWidth disabled={!canCheck} onPress={findTable} />
+      <Choice label={checking ? 'Checking tables…' : 'Find a table'} fullWidth
+        disabled={!canCheck || checking} onPress={findTable} />
+      {loadError && <BodyText>Could not check saved bookings. Please try again.</BodyText>}
       {result && (
         <View accessibilityLiveRegion="polite" style={styles.field}>
           {result.suggestion ? (

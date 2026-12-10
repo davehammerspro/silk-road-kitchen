@@ -1,14 +1,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react'
-import type { Table } from '@/data/tables'
+import type { BookingDraft, BookingSlot } from '@/types/booking'
 import { dateKey, isPreOrderOpen } from '@/utils/booking-date'
-
-type BookingDraft = {
-  date: string
-  time: string
-  guests: number
-}
-
-type BookingSlot = BookingDraft & { table: Table }
 
 type Selection = {
   slot: BookingSlot | null
@@ -21,7 +13,8 @@ type BookingState = Selection & {
   addDish: (name: string, quantity: number) => void
   adjustReviewQuantity: (name: string, change: -1 | 1) => void
   clearDishes: () => void
-  setSlot: (slot: BookingSlot | null) => void
+  setSlot: (slot: Omit<BookingSlot, 'requestId'> | null) => void
+  clearDraft: () => void
 }
 
 const BookingContext = createContext<BookingState | null>(null)
@@ -34,12 +27,18 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   }))
   const [selection, setSelection] = useState<Selection>({ slot: null, quantities: {} })
 
-  function setSlot(slot: BookingSlot | null) {
+  function setSlot(details: Omit<BookingSlot, 'requestId'> | null) {
+    const slot = details && { ...details, requestId: `${Date.now()}-${Math.random()}` }
     const keepDishes = canChooseDishes(slot)
     setSelection((previous) => ({
       slot,
       quantities: keepDishes ? previous.quantities : {},
     }))
+  }
+
+  function clearDraft() {
+    setDraft({ date: dateKey(new Date()), time: '', guests: 2 })
+    setSelection({ slot: null, quantities: {} })
   }
 
   function addDish(name: string, quantity: number) {
@@ -78,7 +77,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
   return (
     <BookingContext.Provider value={{
-      draft, setDraft, ...selection, setSlot, addDish, adjustReviewQuantity, clearDishes,
+      draft, setDraft, ...selection, setSlot, clearDraft, addDish, adjustReviewQuantity, clearDishes,
     }}>
       {children}
     </BookingContext.Provider>
