@@ -20,3 +20,8 @@ export function formatBookingDate(date: string) {
 export function hasPassed(date: string, time: string, now: Date) {
   return new Date(`${date}T${time}:00`) < now
 }
+
+export function isPreOrderOpen(bookingStart: Date, now: Date) {
+  const twoHours = 2 * 60 * 60 * 1000
+  return bookingStart.getTime() - now.getTime() >= twoHours
+}

@@ -21,7 +21,7 @@ export default function RootLayout() {
           tabBarIconStyle: { display: 'none' },
         }}>
         <Tabs.Screen name="(home)" options={{ title: 'Home', popToTopOnBlur: true }} />
-        <Tabs.Screen name="menu" options={{ title: 'Menu', popToTopOnBlur: true }} />
+        <Tabs.Screen name="(menu)" options={{ title: 'Menu', popToTopOnBlur: true }} />
         <Tabs.Screen name="bookings" options={{ title: 'Bookings' }} />
       </Tabs>
     </BookingProvider>

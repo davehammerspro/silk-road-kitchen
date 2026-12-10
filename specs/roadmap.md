@@ -25,9 +25,9 @@ Build and check one phase at a time on its own branch. Before coding each featur
 
 ## Phase 5 — Choose dishes
 
-- [ ] During a booking, enable the Menu “+” buttons and the Dish details quantity stepper. “Add to pre-order” adds the selected quantity and returns to Menu. Update the running total with each addition.
-- [ ] Show a full-width “Pre-order (3) →” button at the bottom of Menu when three portions are selected. Use the sum of quantities for the count.
-- [ ] Allow pre-orders when the booking is at least two hours away. For closer bookings, disable dish selection and show “Pre-order closes 2 hours before your booking”. Keep the path to booking confirmation available.
+- [x] During a booking, enable the Menu “+” buttons and the Dish details quantity stepper. “Add to pre-order” adds the selected quantity and returns to Menu. Update the running total with each addition.
+- [x] Show a full-width “Pre-order (3) →” button at the bottom of Menu when three portions are selected. Use the sum of quantities for the count.
+- [x] Allow pre-orders when the booking is at least two hours away. For closer bookings, disable dish selection and show “Pre-order closes 2 hours before your booking”. Keep the path to booking confirmation available.
 
 ## Phase 6 — Pre-order review
 
